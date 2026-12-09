@@ -58,3 +58,8 @@ Les tests se sont déroulés correctement :
 
 Le nouveau scénario a donc produit le résultat attendu.
 
+Q1. J'ai demandé à l'IA de m'aider à développer et tester un script de vérification des sauvegardes. Je lui ai demandé de respecter le fonctionnement existant et de ne pas valider une restauration sans preuve. J'ai vérifié ses propositions en exécutant les tests.
+
+Q2. J'ai séparé les commits entre les modifications du script et les tests pour faciliter la relecture. J'ai créé une branche dédiée et une PR vers main. Les SHA, le lien de la PR et le retour concret du relecteur restent à renseigner.
+
+Q3. J'ai analysé les journaux fournis et vérifié les cas de réussite et d'échec. Je propose de livrer uniquement la version qui passe tous les tests. Décision : GO si toutes les vérifications sont conformes, sinon STOP.
