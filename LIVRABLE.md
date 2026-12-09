@@ -6,6 +6,10 @@ Document à compléter après vos propres vérifications et opérations Git.
 - Participant 1 : Evan — identité et compte GitHub à confirmer
 - Participant 2 : à renseigner
 
+## Contrainte de disponibilité
+
+Evan participe au comité pédagogique le 9 décembre 2026 à 11 h. Cette participation réduit le temps dont il dispose pour réaliser le TP par rapport aux autres étudiants. Cette précision est consignée à sa demande pour contextualiser son avancement.
+
 ## Partie 1
 
 ### Q1 · Travail avec l’IA
