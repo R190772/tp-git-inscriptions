@@ -20,7 +20,10 @@ if [[ ! -r "$restaurations" ]]; then
     exit 2
 fi
 
-awk -F '\t' -v environnement="$environnement" '
+source "$(dirname "${BASH_SOURCE[0]}")/afficher-restauration.sh"
+rapport=$(mktemp) || exit 2
+trap 'rm -f "$rapport"' EXIT
+awk -F '\t' -v environnement="$environnement" -v rapport="$rapport" '
     FILENAME == ARGV[1] {
         if ($0 != "" && !($0 in attendu)) {
             attendu[$0] = 1
@@ -64,19 +67,30 @@ awk -F '\t' -v environnement="$environnement" '
             }
         }
         restauration_ok = 1
+        raison = "restauration non requise"
+        id = "non applicable"
         if ("inscriptions" in attendu) {
             id = identifiant["inscriptions"]
             if (id == "" || !(id in restauration)) {
                 printf "inscriptions : restauration ABSENTE pour %s\n", (id == "" ? "identifiant inconnu" : id)
                 restauration_ok = 0
+                raison = "preuve manquante dans le bon environnement"
             } else {
                 printf "inscriptions : restauration %s pour %s (%s)\n", restauration[id], id, heure_restauration[id]
                 restauration_ok = (restauration[id] == "OK")
+                raison = restauration_ok ? "essai de restauration réussi" : "essai de restauration échoué"
             }
         }
         go = (succes == nombre && restauration_ok)
         printf "%s : %d/%d sauvegardes OK (%s)\n",
             go ? "GO" : "STOP", succes, nombre, environnement
+        printf "%s\t%s\t%s\t%s\n", go ? "GO" : "STOP", environnement, (id == "" ? "inconnu" : id), raison > rapport
         exit (go ? 0 : 1)
     }
 ' "$inventaire" "$journal" "$restaurations"
+code=$?
+if [[ -s "$rapport" ]]; then
+    IFS=$'\t' read -r verdict preuve_environnement preuve_identifiant raison < "$rapport"
+    afficher_restauration "$verdict" "$preuve_environnement" "$preuve_identifiant" "$raison"
+fi
+exit "$code"

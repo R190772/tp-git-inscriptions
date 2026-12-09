@@ -5,6 +5,7 @@ tests_controle:
   script:
     - bash tests/test-controle.sh
     - bash tests/test-restaurations.sh
+    - bash tests/test-rapport.sh
 
 controle_sauvegardes:
   script:
