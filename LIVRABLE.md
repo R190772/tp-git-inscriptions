@@ -43,3 +43,35 @@ Résultats de préparation : les sauvegardes des trois services sont OK. Seul le
 Décision de préparation : STOP pour une livraison complète tant que vos tests personnels, les deux contributions personnelles, la revue et les preuves GitHub ne sont pas renseignés. Le scénario fonctionnel avec restauration correcte est GO/code 0 dans les essais de l’agent.
 
 À compléter : commandes réellement rejouées, journaux, verdicts, codes de sortie, SHA exact et décision personnelle justifiée. Figer livraison-matin seulement après vos opérations conformément à la fiche.
+
+
+## Partie 2 · Incident Inscriptions
+
+### Q4 · Hypothèse et reproduction avant modification
+
+Hypothèse initiale de l’agent : le GO du rapport de garde pourrait provenir du succès en recette du même identifiant, au lieu de la preuve de production. Vérification prévue : comparer environnement, identifiant et statut dans les deux lignes du ticket, puis rejouer la commande sur le commit figé.
+
+La version réellement figée `b563ebaa08f1bcb2922d0b51c4482416637bcd1d` refuse le quatrième argument : usage affiché, code 2. Elle ne permet donc pas de reproduire un GO avec cette commande ; son contrôle des restaurations n’était pas intégré. Les corrections étaient présentes sur `controle/inscriptions`. Cette différence entre la version proposée et la version figée est une limite établie, pas une preuve de réussite du matin.
+
+Le ticket contient à 03:00 une restauration ECHEC en production pour INS-20261209-001, puis à 03:25 un succès en recette pour le même identifiant. Le succès de recette ne valide pas la production.
+
+### Q5 · Reprise et changements
+
+La branche incident est créée depuis livraison-matin au SHA b563ebaa08f1bcb2922d0b51c4482416637bcd1d. La correction existante a été réunie avec cette base sans effacer ses commits. Lors du conflit sur LIVRABLE.md, la version distante actuelle de main a été conservée pour préserver les réponses du binôme et la note de disponibilité.
+
+Le filtre de restauration compare l’environnement demandé, le service inscriptions et l’identifiant exact de la dernière sauvegarde. Le ticket et le témoin servent de tests de non-régression. Le rapport est extrait dans scripts/afficher-restauration.sh : sa fonction reçoit verdict, environnement, identifiant, raison. Elle est testée directement avec GO et STOP, puis sur les deux journaux via le contrôle. Le contrôle conserve son code de sortie après l’affichage.
+
+Commit du code testé : 1501fd089e2b3564333eb25fa63ac7885a2a9f43.
+
+Travail réalisé par l’agent à la demande d’Evan, avec le nom de commit evan. Aucune contribution supplémentaire de Hani ni revue humaine n’est inventée.
+
+### Q6 · Résultats et décision à transmettre
+
+Les trois suites tests/test-controle.sh, tests/test-restaurations.sh et tests/test-rapport.sh réussissent (code 0).
+
+- Ticket : STOP, code 1 ; environnement production ; sauvegarde INS-20261209-001 ; raison : essai de restauration échoué.
+- Témoin : GO, code 0 ; environnement production ; même sauvegarde ; raison : essai de restauration réussi.
+
+Décision sur le ticket : STOP. La seule preuve de production indique ECHEC ; le succès en recette ne constitue pas un essai réussi en production. Le contrôle ne donne donc pas son accord pour lancer la restauration. Prochaine action : obtenir un essai de restauration réussi pour cet identifiant dans l’environnement de production prévu, puis rejouer le contrôle sur cette nouvelle preuve. Le GO du témoin indépendant ne remplace pas la preuve du ticket.
+
+Les sorties réelles ont été conservées dans les preuves locales incident-verifications.txt. La revue du binôme et une exécution CI distante restent à effectuer.
