@@ -3,7 +3,7 @@
 Document à compléter après vos propres vérifications et opérations Git.
 
 - URL du dépôt GitHub public : à renseigner
-- Participant 1 : Evan — identité et compte GitHub à confirmer
+- Participant 1 : Evan — ESGI 3
 - Participant 2 : Mabrouk Hani - ESGI3
 
 ## Contrainte de disponibilité
