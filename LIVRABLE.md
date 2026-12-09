@@ -2,7 +2,7 @@
 
 Document à compléter après vos propres vérifications et opérations Git.
 
-- Dépôt GitHub : https://github.com/R190772/tp-git-inscriptions — privé à la demande d’Evan. Ce choix ne satisfait pas le critère public de la fiche.
+- Dépôt GitHub : https://github.com/R190772/tp-git-inscriptions — public, conformément à la demande finale d’Evan. La lecture sans authentification du dépôt et de ce livrable a été vérifiée.
 - Participant 1 : Evan — ESGI 3
 - Participant 2 : Mabrouk Hani - ESGI3
 
