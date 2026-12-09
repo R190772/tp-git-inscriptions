@@ -2,7 +2,7 @@
 
 Document à compléter après vos propres vérifications et opérations Git.
 
-- URL du dépôt GitHub public : à renseigner
+- Dépôt GitHub : https://github.com/R190772/tp-git-inscriptions — privé à la demande d’Evan. Ce choix ne satisfait pas le critère public de la fiche.
 - Participant 1 : Evan — ESGI 3
 - Participant 2 : Mabrouk Hani - ESGI3
 
@@ -75,3 +75,38 @@ Les trois suites tests/test-controle.sh, tests/test-restaurations.sh et tests/te
 Décision sur le ticket : STOP. La seule preuve de production indique ECHEC ; le succès en recette ne constitue pas un essai réussi en production. Le contrôle ne donne donc pas son accord pour lancer la restauration. Prochaine action : obtenir un essai de restauration réussi pour cet identifiant dans l’environnement de production prévu, puis rejouer le contrôle sur cette nouvelle preuve. Le GO du témoin indépendant ne remplace pas la preuve du ticket.
 
 Les sorties réelles ont été conservées dans les preuves locales incident-verifications.txt. La revue du binôme et une exécution CI distante restent à effectuer.
+
+
+## Contribution personnelle transmise par Hani
+
+Mabrouk Hani ESGI3
+SHA du commit : 7852cf60d72be81f50b4030689082b419f712244
+
+Justification : 
+J'ai ajouté un scénario de test dans tests/test-restaurations.sh afin de vérifier qu'une restauration réussie avec le bon identifiant, mais réalisée dans un environnement différent de production, est refusée. Ce test permet de s'assurer que le contrôle prend bien en compte l'environnement de restauration et ne valide pas une preuve provenant d'un autre environnement.
+
+Confirmation / Résultats observés
+J'ai exécuté les tests avec les commandes `bash tests/test-controle.sh` et `bash tests/test-restaurations.sh`.
+
+Les tests se sont déroulés correctement :
+- Bonne restauration : GO, code 0.
+- Preuve absente : STOP, code 1.
+- Restauration échouée : STOP, code 1.
+- Bonne restauration dans un autre environnement : STOP, code 1.
+- Sans quatrième argument : STOP, code 1.
+
+Le nouveau scénario a donc produit le résultat attendu.
+
+Q1. J'ai demandé à l'IA de m'aider à développer et tester le script de vérification des restaurations. Je lui ai imposé de ne pas valider une restauration sans preuve. J'ai vérifié les résultats en exécutant les tests.
+
+Q2. J'ai séparé les commits pour distinguer les tests de restauration et la documentation. Mes commits principaux sont :
+- 83ed4d4 : tester les verdicts de restauration.
+- 7852cf6 : tester une restauration dans le mauvais environnement.
+- 5544c74 : modifier le fichier livrable.
+Ma branche est tests/hani. Mon dernier commit est 3ffd0c9.
+
+Q3. Je propose de livrer la version b563eba de la branche main. La décision doit être basée sur les journaux et les tests de restauration. Le GO n'est confirmé que si toutes les vérifications sont conformes.
+
+## Vérification de l’intégration et revue
+
+Hani-Sys a approuvé la PR https://github.com/R190772/tp-git-inscriptions/pull/3 sur a75a634 et y a confirmé l’exécution des trois suites, le ticket STOP/code 1 et le témoin GO/code 0. Son test d’environnement du commit 7852cf60d72be81f50b4030689082b419f712244 est intégré sans squash. Précision d’attribution : 83ed4d4 est le commit de tests préparé par l’agent sous l’identité locale d’Evan ; la contribution propre de Hani est notamment 7852cf6. La version figée du matin b563eba ne validait pas le contrôle des restaurations, comme décrit en Q4.
