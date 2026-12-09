@@ -16,6 +16,13 @@ verifier() {
 verifier journaux/restaurations-ok.tsv 0 'restauration OK pour INS-20261209-001'
 verifier journaux/restaurations-absentes.tsv 1 'restauration ABSENTE pour INS-20261209-001'
 verifier journaux/restaurations-echec.tsv 1 'restauration ECHEC pour INS-20261209-001'
+# Une restauration réussie dans un autre environnement doit être refusée.
+autre_environnement=$(mktemp)
+trap 'rm -f "$autre_environnement"' EXIT
+
+printf '03:06\tstaging\tinscriptions\tINS-20261209-001\tOK\n' > "$autre_environnement"
+
+verifier "$autre_environnement" 1 'restauration ABSENTE pour INS-20261209-001'
 code=0
 resultat=$(bash "$controle" config/services-production.txt journaux/nuit.tsv production) || code=$?
 [[ "$code" -eq 1 ]]
