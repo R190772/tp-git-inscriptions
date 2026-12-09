@@ -4,13 +4,14 @@ default:
 tests_controle:
   script:
     - bash tests/test-controle.sh
+    - bash tests/test-restaurations.sh
 
 controle_sauvegardes:
   script:
     - |
       printf '%s\n' "$CI_COMMIT_SHA" > commit.txt
       code=0
-      bash scripts/verifier-sauvegardes.sh config/services-production.txt journaux/nuit.tsv production > rapport.txt || code=$?
+      bash scripts/verifier-sauvegardes.sh config/services-production.txt journaux/nuit.tsv production journaux/restaurations-ok.tsv > rapport.txt || code=$?
       cat rapport.txt
       exit "$code"
   artifacts:
