@@ -39,3 +39,22 @@ Résultats de préparation : les sauvegardes des trois services sont OK. Seul le
 Décision de préparation : STOP pour une livraison complète tant que vos tests personnels, les deux contributions personnelles, la revue et les preuves GitHub ne sont pas renseignés. Le scénario fonctionnel avec restauration correcte est GO/code 0 dans les essais de l’agent.
 
 À compléter : commandes réellement rejouées, journaux, verdicts, codes de sortie, SHA exact et décision personnelle justifiée. Figer livraison-matin seulement après vos opérations conformément à la fiche.
+
+Mabrouk Hani ESGI3
+SHA du commit : 7852cf60d72be81f50b4030689082b419f712244
+
+Justification : 
+J'ai ajouté un scénario de test dans tests/test-restaurations.sh afin de vérifier qu'une restauration réussie avec le bon identifiant, mais réalisée dans un environnement différent de production, est refusée. Ce test permet de s'assurer que le contrôle prend bien en compte l'environnement de restauration et ne valide pas une preuve provenant d'un autre environnement.
+
+Confirmation / Résultats observés
+J'ai exécuté les tests avec les commandes `bash tests/test-controle.sh` et `bash tests/test-restaurations.sh`.
+
+Les tests se sont déroulés correctement :
+- Bonne restauration : GO, code 0.
+- Preuve absente : STOP, code 1.
+- Restauration échouée : STOP, code 1.
+- Bonne restauration dans un autre environnement : STOP, code 1.
+- Sans quatrième argument : STOP, code 1.
+
+Le nouveau scénario a donc produit le résultat attendu.
+
