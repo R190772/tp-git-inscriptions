@@ -58,8 +58,12 @@ Les tests se sont déroulés correctement :
 
 Le nouveau scénario a donc produit le résultat attendu.
 
-Q1. J'ai demandé à l'IA de m'aider à développer et tester un script de vérification des sauvegardes. Je lui ai demandé de respecter le fonctionnement existant et de ne pas valider une restauration sans preuve. J'ai vérifié ses propositions en exécutant les tests.
+Q1. J'ai demandé à l'IA de m'aider à développer et tester le script de vérification des restaurations. Je lui ai imposé de ne pas valider une restauration sans preuve. J'ai vérifié les résultats en exécutant les tests.
 
-Q2. J'ai séparé les commits entre les modifications du script et les tests pour faciliter la relecture. J'ai créé une branche dédiée et une PR vers main. Les SHA, le lien de la PR et le retour concret du relecteur restent à renseigner.
+Q2. J'ai séparé les commits pour distinguer les tests de restauration et la documentation. Mes commits principaux sont :
+- 83ed4d4 : tester les verdicts de restauration.
+- 7852cf6 : tester une restauration dans le mauvais environnement.
+- 5544c74 : modifier le fichier livrable.
+Ma branche est tests/hani. Mon dernier commit est 3ffd0c9.
 
-Q3. J'ai analysé les journaux fournis et vérifié les cas de réussite et d'échec. Je propose de livrer uniquement la version qui passe tous les tests. Décision : GO si toutes les vérifications sont conformes, sinon STOP.
+Q3. Je propose de livrer la version b563eba de la branche main. La décision doit être basée sur les journaux et les tests de restauration. Le GO n'est confirmé que si toutes les vérifications sont conformes.
